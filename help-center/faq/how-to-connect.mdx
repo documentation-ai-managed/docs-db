@@ -1,0 +1,21 @@
+---
+title: How do I connect to DB?
+description: Steps to connect your app to DB.
+---
+
+## Overview
+
+To connect your app to DB, you need your database URL and credentials.
+
+## Steps
+
+1. Get your DB connection string from the dashboard.
+2. Use your preferred client (e.g. `psql`, DB drivers, etc).
+
+### Example
+
+```bash
+psql "$DB_CONN_STRING"
+```
+
+Make sure your firewall allows outbound access to DB's hostname.

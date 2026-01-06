@@ -1,0 +1,148 @@
+---
+title: Changelog
+description: Track the latest updates and improvements to DB.
+---
+
+## Recent Releases
+
+DB releases follow semantic versioning. You receive notifications for new versions through the dashboard at `https://dashboard.example.com`. Check the tags to understand impact: `feature` for new capabilities, `bugfix` for corrections, `improvement` for enhancements, `breaking` for changes requiring migration, and `security` for patches.
+
+<Callout kind="info">
+  Subscribe to updates via email in your account settings to never miss a release.
+</Callout>
+
+<Update label="2024-10-15" description="v1.3.0" tags={["feature", "improvement"]}>
+
+## New Features
+
+- Added real-time collaboration for shared documentation spaces, allowing multiple users to edit simultaneously.
+- Introduced schema visualization with interactive diagrams generated from your database models.
+
+## Improvements
+
+- Enhanced query builder performance by `>30%` for complex joins.
+- Improved search indexing to support fuzzy matching on table and column names.
+
+## Bug Fixes
+
+- Fixed export to SQL failing on large datasets.
+- Resolved authentication token refresh issues during long sessions.
+
+</Update>
+
+<Update label="2024-09-20" description="v1.2.0" tags={["bugfix", "security"]}>
+
+## Security Fixes
+
+- Patched potential XSS vulnerability in custom query rendering (CVE-2024-XXXX).
+
+## Bug Fixes
+
+- Corrected diagram export hanging on circular references.
+- Fixed API rate limiting not applying to webhook endpoints.
+
+## Improvements
+
+- Optimized database connection pooling for high-concurrency workloads.
+
+</Update>
+
+<Update label="2024-08-10" description="v1.1.0" tags={["feature", "breaking"]}>
+
+## New Features
+
+- Launched webhook support for database change notifications to `https://your-webhook-url.com/webhook`.
+- Added version control for schema changes with rollback capabilities.
+
+## Breaking Changes
+
+- Updated authentication to require `Authorization: Bearer YOUR_TOKEN` header format. Migrate from legacy API keys.
+
+**Migration Code:**
+
+````javascript
+// Old way (deprecated)
+fetch('https://api.example.com/v1/schema', {
+  headers: { 'X-API-Key': 'YOUR_API_KEY' }
+});
+
+// New way
+fetch('https://api.example.com/v1/schema', {
+  headers: { 'Authorization': 'Bearer YOUR_TOKEN' }
+});
+````
+
+</Update>
+
+## Upgrade Instructions
+
+Follow these steps to upgrade DB to the latest version.
+
+<Steps>
+  <Step title="Backup Data" icon="database">
+
+  Export your schemas and queries:
+
+  ````bash
+  db export --all > backup.json
+  ````
+
+  </Step>
+  <Step title="Update CLI" icon="download">
+
+  <CodeGroup tabs="npm,yarn">
+  ````bash
+  npm install -g @db/cli@latest
+  ````
+  ````bash
+  yarn global add @db/cli@latest
+  ````
+  </CodeGroup>
+
+  </Step>
+  <Step title="Run Migration" icon="play">
+
+  Apply changes:
+
+  ````bash
+  db migrate up
+  ````
+
+  Verify at `https://dashboard.example.com`.
+
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  Test upgrades in staging first. Use `db migrate check` to preview changes.
+</Callout>
+
+## Upcoming Changes
+
+<Columns cols={2}>
+  <Card title="v1.4.0 Preview" icon="zap" href="/changelog#upcoming">
+    AI-powered query optimization and natural language to SQL conversion.
+  </Card>
+  <Card title="Next Steps" icon="rocket" href="/quickstart">
+    Start with the quickstart guide after upgrading.
+  </Card>
+  <Card title="Contribute" icon="github" href="https://github.com/example/db" target="_blank" horizontal cta="View Repo">
+    Found a bug? Submit pull requests here.
+  </Card>
+</Columns>
+
+## Release Categories
+
+<Tabs>
+  <Tab title="Features" icon="star">
+    Track major additions like real-time sync and webhooks across versions.
+  </Tab>
+  <Tab title="Bug Fixes" icon="bug">
+    Essential corrections ensuring stability for production use.
+  </Tab>
+</Tabs>
+
+<Expandable title="Full Release History" default-open="false">
+  Older releases available in GitHub releases. Key highlights:
+  - v1.0.0 (2024-07-01): Initial public release with core schema management.
+</Expandable>

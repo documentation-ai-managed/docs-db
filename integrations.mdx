@@ -1,0 +1,146 @@
+---
+title: Integrations with DB
+description: Connect DB to third-party tools to enhance your documentation workflow.
+---
+
+## Overview
+
+Connect DB to your favorite third-party services to streamline workflows, automate updates, and sync content across platforms. DB supports webhooks for real-time notifications, API integrations for custom automation, and export/import options for data portability. Start by reviewing supported services, then follow the setup guides below.
+
+<Columns cols={3}>
+  <Card title="GitHub" icon="github" href="https://github.com">
+    Sync documentation repos with automatic builds and deployments.
+  </Card>
+  <Card title="Slack" icon="message-circle" href="https://slack.com">
+    Receive update notifications in your team channels.
+  </Card>
+  <Card title="Zapier" icon="zap" href="https://zapier.com">
+    Build no-code automations with 5000+ apps.
+  </Card>
+</Columns>
+
+## Supported Third-Party Services
+
+DB integrates seamlessly with popular tools. Use the table below to find compatibility details.
+
+| Service   | Webhooks | API Access | Export/Import |
+|-----------|----------|------------|---------------|
+| GitHub    | Yes     | Yes       | Yes          |
+| Slack     | Yes     | No        | No           |
+| Zapier    | Yes     | Yes       | Yes          |
+| Notion    | No      | Yes       | Yes          |
+
+<Callout kind="tip">
+  Check the [DB API reference](/api) for the latest integration endpoints.
+</Callout>
+
+## Setting Up Webhooks
+
+Webhooks enable real-time events from DB, such as document updates or publish events. Follow these steps to configure one.
+
+<Steps>
+  <Step title="Create Webhook" icon="plus">
+    Navigate to your DB dashboard at `https://dashboard.example.com/settings/webhooks`.
+
+    Click "New Webhook" and enter your endpoint URL, like `https://your-webhook-url.com/db-events`.
+  </Step>
+  <Step title="Select Events" icon="settings">
+    Choose events to subscribe to:
+
+    - `document.updated`
+    - `document.published`
+    - `space.member_added`
+  </Step>
+  <Step title="Add Secret" icon="lock">
+    Generate a signing secret in DB and verify payloads on your server using HMAC SHA-256.
+  </Step>
+  <Step title="Test" icon="play">
+    Trigger a test event and check your logs for the payload.
+  </Step>
+</Steps>
+
+```mermaid
+sequenceDiagram
+    participant U as User
+    participant DB as DB
+    participant W as Webhook Endpoint
+    U->>DB: Update Document
+    DB->>W: POST Event Payload
+    W->>W: Verify Signature
+    W->>DB: 200 OK
+```
+
+## API Connections for Automation
+
+Use DB's REST API to automate tasks like bulk imports or status checks. Authenticate with `YOUR_API_KEY`.
+
+<CodeGroup tabs="JavaScript,Python">
+  ```javascript
+  const response = await fetch('https://api.example.com/v1/documents', {
+    method: 'POST',
+    headers: {
+      'Authorization': `Bearer ${YOUR_API_KEY}`,
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({
+      title: 'New Doc',
+      content: 'Automated content'
+    })
+  });
+  const data = await response.json();
+  console.log(data);
+  ```
+  ```python
+  import requests
+
+  headers = {
+      'Authorization': f'Bearer {YOUR_API_KEY}',
+      'Content-Type': 'application/json'
+  }
+  data = {
+      'title': 'New Doc',
+      'content': 'Automated content'
+  }
+  response = requests.post('https://api.example.com/v1/documents', json=data, headers=headers)
+  print(response.json())
+  ```
+</CodeGroup>
+
+<ParamField header="Authorization" param-type="string" required="true">
+  Bearer token format: `Bearer YOUR_API_KEY`.
+</ParamField>
+
+<ParamField query="spaceId" param-type="string" required="false">
+  Filter documents by space.
+</ParamField>
+
+## Export and Import Options
+
+Export your DB content in multiple formats for backups or migrations. Import supports Markdown and JSON.
+
+<Tabs>
+  <Tab title="Export to Markdown" icon="download">
+    Use the dashboard export tool or API:
+
+    ```
+    curl -H "Authorization: Bearer YOUR_API_KEY" https://api.example.com/v1/export/markdown?spaceId=YOUR_SPACE_ID > docs.md
+    ```
+  </Tab>
+  <Tab title="Import from JSON" icon="upload">
+    Prepare a JSON file and POST to the import endpoint.
+
+    <Request show-lines="false">
+      ```bash
+      curl -X POST https://api.example.com/v1/import/json \
+        -H "Authorization: Bearer YOUR_API_KEY" \
+        -F "file=@docs.json"
+      ```
+    </Request>
+  </Tab>
+</Tabs>
+
+<Callout kind="info">
+  Exports include all versions and attachments. Imports preserve metadata where possible.
+</Callout>
+
+Ready to integrate? Start with webhooks for quick wins, then build custom API automations.

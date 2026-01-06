@@ -1,0 +1,29 @@
+---
+title: Connection Error
+description: Fix connection errors to DB.
+---
+
+## Symptoms
+
+- Can't connect to DB
+- Error: "could not connect to server"
+
+## Solution
+
+<Steps>
+  <Step title="Check your connection string">
+    ````bash
+    echo $DB_CONN_STRING
+    ````
+    Verify it matches your DB credentials.
+  </Step>
+  <Step title="Test network access">
+    ````bash
+    ping db.dbdocs.com
+    ````
+    Ensure your server can reach DB.
+  </Step>
+  <Step title="Allowlist IP if needed">
+    Add your client IP your DB dashboard's allowlist.
+  </Step>
+</Steps>
